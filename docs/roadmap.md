@@ -10,35 +10,34 @@
 
 ---
 
-## 1. Фундамент
+## 1. Фундамент ✅
 
-- [ ] Setup проекта (Next.js + TypeScript + Tailwind + shadcn/ui)
-- [ ] Подключение Supabase (БД + Storage)
-- [ ] Создание базовой структуры папок
+- [x] Setup проекта (Next.js + TypeScript + Tailwind + shadcn/ui)
+- [x] Подключение Supabase (БД + Storage)
+- [x] Создание базовой структуры папок
 
 ---
 
-## 2. База данных
+## 2. База данных ✅
 
-- [ ] Таблица `listings` (недвижимость)
+- [x] Таблица `listings` (недвижимость)
   - id, title, propertyType, dealType, priceUSD, district, area, description, images, status
-- [ ] Таблица `services` (услуги)
+- [x] Таблица `services` (услуги)
   - id, title, description, image, status, createdAt
-- [ ] Таблица `leads` (заявки)
+- [x] Таблица `leads` (заявки)
   - id, type, sourceId, name, phone, wechat, comment, createdAt
-- [ ] Storage bucket для изображений
+- [x] Storage bucket для изображений
 
 ---
 
-## 3. UI Kit (дизайн-система)
+## 3. UI Kit (дизайн-система) ✅
 
-- [ ] Настройка цветов в Tailwind (primary, neutral, secondary)
-- [ ] Настройка типографики (h1, h3, h5 + text-lg/md/sm/xs)
-- [ ] Базовые компоненты:
+- [x] Настройка цветов в Tailwind (primary, neutral, secondary)
+- [x] Настройка типографики (h1, h3, h5 + text-lg/md/sm/xs)
+- [x] Базовые компоненты:
   - Button
   - Card
   - Input
-  - Form
 - [ ] Компонент лид-формы (универсальный для listings + services)
 
 ---
