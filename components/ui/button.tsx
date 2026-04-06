@@ -7,7 +7,7 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
   ({ className = '', variant = 'primary', size = 'md', children, ...props }, ref) => {
-    const baseStyles = 'rounded-md font-medium transition-colors disabled:opacity-50'
+    const baseStyles = 'rounded-xl font-semibold transition-colors disabled:opacity-50'
 
     const variants = {
       primary: 'bg-primary-400 text-white hover:bg-primary-500',
@@ -17,7 +17,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
 
     const sizes = {
       sm: 'px-4 py-2 text-sm',
-      md: 'px-6 py-3 text-md',
+      md: 'px-6 py-3 text-base',
       lg: 'px-8 py-4 text-lg',
     }
 

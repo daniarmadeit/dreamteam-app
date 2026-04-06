@@ -10,6 +10,7 @@ const config: Config = {
     extend: {
       colors: {
         primary: {
+          100: '#E5F3FF',
           300: '#4CA6FE',
           400: '#1B8BFE',
           500: '#015AB2',
