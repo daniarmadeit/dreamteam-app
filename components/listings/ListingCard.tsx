@@ -4,9 +4,10 @@ import type { Listing } from '@/lib/types'
 
 interface ListingCardProps {
   listing: Listing
+  compact?: boolean
 }
 
-export function ListingCard({ listing }: ListingCardProps) {
+export function ListingCard({ listing, compact = false }: ListingCardProps) {
   const mainImage = listing.images[0] || '/placeholder.jpg'
   const priceInCNY = Math.round(listing.price_usd * 7.2)
   const priceFormatted = `¥${priceInCNY.toLocaleString('zh-CN')}`
@@ -25,11 +26,11 @@ export function ListingCard({ listing }: ListingCardProps) {
         </div>
 
         <div className="space-y-1">
-          <h3 className="text-sm font-medium text-neutral-900 line-clamp-2 leading-tight">
+          <h3 className={`font-medium text-neutral-900 line-clamp-2 leading-tight ${compact ? 'text-xs' : 'text-sm'}`}>
             {listing.title}
           </h3>
 
-          <div className="text-base font-semibold text-neutral-900">
+          <div className={`font-semibold text-neutral-900 ${compact ? 'text-sm' : 'text-base'}`}>
             {priceFormatted}
           </div>
         </div>

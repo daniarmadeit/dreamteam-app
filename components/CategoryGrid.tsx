@@ -11,7 +11,7 @@ interface CategoryItemProps {
 function CategoryItem({ href, image, label }: CategoryItemProps) {
   return (
     <Link href={href}>
-      <div className="flex items-center gap-2 px-3 py-1.5 bg-neutral-200 rounded-xl cursor-pointer hover:bg-neutral-300 transition-colors">
+      <div className="flex items-center gap-2 px-4 py-1.5 bg-neutral-200 rounded-xl cursor-pointer hover:bg-neutral-300 transition-colors">
         <div className="w-8 h-8 bg-white rounded-full flex items-center justify-center overflow-hidden flex-shrink-0">
           <img src={image} alt={label} className="w-full h-full object-cover" />
         </div>
@@ -28,17 +28,17 @@ export function CategoryGrid() {
     {
       href: '/?type=commercial',
       image: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=100',
-      label: 'Commercial',
+      label: '商业租赁',
     },
     {
       href: '/?type=residential',
       image: 'https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=100',
-      label: 'Residential',
+      label: '住宅租赁',
     },
     {
       href: '/?type=land',
       image: 'https://images.unsplash.com/photo-1625246333195-78d9c38ad449?w=100',
-      label: 'Land',
+      label: '土地出租',
     },
   ]
 
