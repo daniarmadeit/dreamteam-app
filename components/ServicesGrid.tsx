@@ -1,9 +1,11 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import Link from 'next/link'
 import { DollarSign, FileText, Scale, Plus } from 'lucide-react'
 import { Modal } from '@/components/ui'
+import { getPublishedServices } from '@/lib/api/services'
+import { Service } from '@/lib/types'
 
 interface ServiceCardProps {
   title: string
@@ -42,42 +44,61 @@ function ServiceCard({ title, href, icon, isComingSoon, onClick }: ServiceCardPr
   )
 }
 
+// Icon mapping for services
+const getServiceIcon = (slug: string) => {
+  const iconMap: Record<string, React.ReactNode> = {
+    'currency-exchange': <DollarSign size={28} />,
+    'business-registration': <FileText size={28} />,
+    'legal-support': <Scale size={28} />,
+  }
+  return iconMap[slug] || <FileText size={28} />
+}
+
 export function ServicesGrid() {
+  const [services, setServices] = useState<Service[]>([])
+  const [loading, setLoading] = useState(true)
   const [isComingSoonOpen, setIsComingSoonOpen] = useState(false)
 
-  const services = [
-    {
-      title: '货币兑换',
-      href: '/services/currency-exchange',
-      icon: <DollarSign size={28} />,
-    },
-    {
-      title: '企业注册',
-      href: '/services/business-registration',
-      icon: <FileText size={28} />,
-    },
-    {
-      title: '法律支持',
-      href: '/services/legal-support',
-      icon: <Scale size={28} />,
-    },
-    {
+  useEffect(() => {
+    const fetchServices = async () => {
+      const data = await getPublishedServices()
+      setServices(data)
+      setLoading(false)
+    }
+    fetchServices()
+  }, [])
+
+  if (loading) {
+    return (
+      <div className="grid grid-cols-4 gap-4">
+        <div className="flex flex-col items-center gap-2">
+          <div className="w-16 h-16 bg-neutral-200 rounded-xl animate-pulse" />
+          <div className="w-12 h-3 bg-neutral-200 rounded animate-pulse" />
+        </div>
+      </div>
+    )
+  }
+
+  const serviceCards = services.slice(0, 3).map(service => ({
+    title: service.title,
+    href: `/services/${service.slug}`,
+    icon: getServiceIcon(service.slug),
+  }))
+
+  // Add "View All" button if there are more than 3 services
+  if (services.length > 3) {
+    serviceCards.push({
       title: '全部服务',
       href: '/services',
       icon: <Plus size={28} />,
-      isComingSoon: true,
-    },
-  ]
+    })
+  }
 
   return (
     <>
       <div className="grid grid-cols-4 gap-4">
-        {services.map((service) => (
-          <ServiceCard
-            key={service.title}
-            {...service}
-            onClick={service.isComingSoon ? () => setIsComingSoonOpen(true) : undefined}
-          />
+        {serviceCards.map((service) => (
+          <ServiceCard key={service.title} {...service} />
         ))}
       </div>
 

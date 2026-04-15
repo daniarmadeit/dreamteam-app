@@ -20,6 +20,7 @@ export interface Listing {
 export interface Service {
   id: string
   title: string
+  slug: string
   description: string | null
   image: string | null
   status: Status
