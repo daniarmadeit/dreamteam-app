@@ -7,6 +7,11 @@ import { Home, Briefcase, User } from 'lucide-react'
 export function BottomNav() {
   const pathname = usePathname()
 
+  // Скрываем меню на странице логина
+  if (pathname === '/login') {
+    return null
+  }
+
   const isActive = (path: string) => {
     if (path === '/') {
       return pathname === '/'

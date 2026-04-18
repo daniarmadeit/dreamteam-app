@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import './globals.css'
+import { BottomNav } from '@/components/BottomNav'
 
 export const metadata: Metadata = {
   title: 'DreamTeam - Недвижимость в Алматы',
@@ -13,7 +14,10 @@ export default function RootLayout({
 }) {
   return (
     <html lang="zh-CN">
-      <body>{children}</body>
+      <body className="pb-16">
+        {children}
+        <BottomNav />
+      </body>
     </html>
   )
 }
