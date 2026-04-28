@@ -6,13 +6,14 @@ import { Header } from '@/components/Header'
 import { BottomNav } from '@/components/BottomNav'
 import { getPublishedServices } from '@/lib/api/services'
 import { Service } from '@/lib/types'
-import { DollarSign, FileText, Scale } from 'lucide-react'
+import { DollarSign, FileText, Scale, Camera } from 'lucide-react'
 
 const getServiceIcon = (slug: string) => {
   const iconMap: Record<string, React.ReactNode> = {
     'currency-exchange': <DollarSign size={32} />,
     'business-registration': <FileText size={32} />,
     'legal-support': <Scale size={32} />,
+    'product-marketing': <Camera size={32} />,
   }
   return iconMap[slug] || <FileText size={32} />
 }

@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { supabaseAuth } from '@/lib/supabase-auth'
+import { setAuthCookies } from '@/lib/auth-cookies'
 import { ArrowLeft } from 'lucide-react'
 
 export default function LoginPage() {
@@ -31,9 +32,9 @@ export default function LoginPage() {
         return
       }
 
-      if (data.user) {
+      if (data.session && data.user) {
         console.log('User logged in:', data.user.email)
-        // Используем window.location для принудительной перезагрузки
+        setAuthCookies(data.session.access_token, data.session.refresh_token)
         window.location.href = '/profile'
       }
     } catch (err) {

@@ -2,7 +2,6 @@
 
 import { useState, FormEvent } from 'react'
 import { Modal, Input, Button } from '@/components/ui'
-import { supabase } from '@/lib/supabase'
 
 interface LeadFormProps {
   isOpen: boolean
@@ -28,20 +27,25 @@ export function LeadForm({ isOpen, onClose, type, sourceId, sourceName }: LeadFo
 
     setLoading(true)
 
-    const { error } = await supabase.from('leads').insert({
-      type,
-      source_id: sourceId,
-      source_name: sourceName,
-      wechat: wechat.trim(),
-      name: name.trim() || null,
-      phone: null,
-      comment: null,
+    const response = await fetch('/api/leads', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        type,
+        sourceId,
+        sourceName,
+        wechat: wechat.trim(),
+        name: name.trim(),
+      }),
     })
 
     setLoading(false)
 
-    if (error) {
-      console.error('Error submitting lead:', error)
+    if (!response.ok) {
+      const payload = await response.json().catch(() => null)
+      console.error('Error submitting lead:', payload)
       alert('提交失败,请重试')
       return
     }

@@ -62,7 +62,7 @@ export default function ListingDetailPage() {
     <main className="min-h-screen bg-neutral-100">
       <PageHeader title="房源详情" showBackButton />
 
-      <div className="max-w-4xl mx-auto px-4 py-6 pb-24 pt-20">
+      <div className="max-w-4xl mx-auto px-4 py-6 pb-44 pt-20">
         {listing.images.length > 0 ? (
           <div className="relative">
             <div className="aspect-[16/9] bg-neutral-300 rounded-2xl overflow-hidden">
@@ -146,7 +146,7 @@ export default function ListingDetailPage() {
         </div>
       </div>
 
-      <div className="fixed bottom-0 left-0 right-0 bg-white border-t border-neutral-300 p-4">
+      <div className="fixed bottom-16 left-0 right-0 bg-white border-t border-neutral-300 p-4 z-40">
         <div className="max-w-4xl mx-auto">
           <Button
             onClick={() => setIsFormOpen(true)}

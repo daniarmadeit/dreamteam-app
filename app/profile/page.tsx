@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { supabaseAuth } from '@/lib/supabase-auth'
 import { supabase } from '@/lib/supabase'
+import { clearAuthCookies } from '@/lib/auth-cookies'
 import { Plus, Edit, Trash2, LogOut } from 'lucide-react'
 
 type Listing = {
@@ -51,6 +52,7 @@ export default function ProfilePage() {
 
   const handleLogout = async () => {
     await supabaseAuth.auth.signOut()
+    clearAuthCookies()
     router.push('/login')
   }
 
